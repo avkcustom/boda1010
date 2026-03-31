@@ -1,0 +1,267 @@
+import React, { useState, useEffect } from 'react';
+import { Heart, MapPin, Calendar, Clock, Phone, Mail, Utensils, Info } from 'lucide-react';
+
+const App = () => {
+  const [formData, setFormData] = useState({
+    name: '',
+    attendance: 'si',
+    allergies: '',
+    message: ''
+  });
+  const [submitted, setSubmitted] = useState(false);
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+
+  // Fecha de la boda: 10 de octubre de 2026 a las 13:00
+  const weddingDate = new Date('2026-10-10T13:00:00').getTime();
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      if (distance < 0) {
+        clearInterval(timer);
+        return;
+      }
+
+      setTimeLeft({
+        days: Math.floor(distance / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+        minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
+        seconds: Math.floor((distance % (1000 * 60)) / 1000)
+      });
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#f8f9fa] font-sans text-slate-700">
+      {/* Hero Section */}
+      <section className="relative h-screen flex flex-col items-center justify-center bg-white overflow-hidden p-6">
+        <div className="absolute inset-0 opacity-20 pointer-events-none">
+          <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-slate-200 rounded-full blur-3xl animate-pulse"></div>
+          <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-pink-100 rounded-full blur-3xl"></div>
+        </div>
+
+        <div className="z-10 text-center animate-fade-in">
+          <h1 className="text-7xl md:text-9xl font-serif text-slate-600 mb-2 leading-tight">
+            Angel <span className="text-pink-400">&</span><br />Carolina
+          </h1>
+          <div className="flex justify-center items-center gap-4 mb-4">
+            <div className="h-[2px] w-12 bg-pink-300"></div>
+            <Heart className="text-pink-400 fill-pink-400" size={32} />
+            <div className="h-[2px] w-12 bg-pink-300"></div>
+          </div>
+          <p className="text-2xl md:text-3xl tracking-[0.2em] text-slate-500 uppercase font-light">
+            10 de Octubre de 2026
+          </p>
+        </div>
+
+        <div className="absolute bottom-10 animate-bounce">
+          <p className="text-sm uppercase tracking-widest text-slate-400">Desliza para descubrir</p>
+        </div>
+      </section>
+
+      {/* Cuenta Atrás */}
+      <section className="py-16 bg-slate-50 text-center border-y border-slate-100 px-4">
+        <h2 className="text-2xl uppercase tracking-widest text-slate-500 mb-8 font-light">Faltan</h2>
+        <div className="flex justify-center gap-4 md:gap-12">
+          {Object.entries(timeLeft).map(([unit, value]) => (
+            <div key={unit} className="flex flex-col">
+              <span className="text-4xl md:text-6xl font-serif text-pink-400">{value}</span>
+              <span className="text-xs uppercase tracking-widest text-slate-400">
+                {unit === 'days' ? 'Días' : unit === 'hours' ? 'Horas' : unit === 'minutes' ? 'Minutos' : 'Segundos'}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* La Invitación */}
+      <section className="py-24 px-6 max-w-4xl mx-auto text-center">
+        <h2 className="text-3xl md:text-4xl font-serif mb-8 text-slate-600 italic">¡Nos casamos!</h2>
+        <p className="text-lg md:text-xl leading-relaxed text-slate-600 font-light mb-12">
+          Hay momentos en la vida que son especiales por sí solos, pero compartirlos con las personas que más queremos los hace inolvidables. <br />
+          Por eso, nos encantaría que nos acompañaras en nuestro "sí, quiero".
+        </p>
+        
+        <div className="grid md:grid-cols-2 gap-12 mt-16">
+          <div className="flex flex-col items-center p-8 bg-white shadow-sm rounded-3xl border border-slate-50">
+            <Calendar className="text-pink-400 mb-4" size={40} />
+            <h3 className="text-xl font-serif mb-2">Fecha</h3>
+            <p className="text-slate-500 italic">Sábado, 10 de octubre de 2026</p>
+          </div>
+          <div className="flex flex-col items-center p-8 bg-white shadow-sm rounded-3xl border border-slate-50">
+            <Clock className="text-pink-400 mb-4" size={40} />
+            <h3 className="text-xl font-serif mb-2">Hora</h3>
+            <p className="text-slate-500 italic">13:00 Horas</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Lugar y Mapa */}
+      <section className="py-24 bg-slate-100 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <MapPin className="text-pink-400 mx-auto mb-4" size={48} />
+            <h2 className="text-4xl font-serif text-slate-600 mb-4">El Escenario</h2>
+            <p className="text-2xl text-pink-400 font-serif mb-2">Finca Orate</p>
+            <p className="text-slate-500">Mairena del Alcor, Sevilla</p>
+          </div>
+
+          <div className="bg-white p-4 rounded-3xl shadow-xl overflow-hidden mb-12">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3171.748509015975!2d-5.7481!3d37.371!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd12eb0965b3dd9a1%3A0xa1a05e8d1c509bf2!2sFinca%20Orate!5e0!3m2!1ses!2ses!4v1700000000000!5m2!1ses!2ses" 
+              width="100%" 
+              height="450" 
+              style={{ border: 0 }} 
+              allowFullScreen="" 
+              loading="lazy"
+              title="Mapa Finca Orate"
+              className="rounded-2xl"
+            ></iframe>
+          </div>
+
+          <div className="text-center">
+            <a 
+              href="https://www.google.com/maps/search/?api=1&query=Finca+Orate+Mairena+del+Alcor" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="inline-block px-8 py-3 bg-slate-600 text-white rounded-full hover:bg-slate-700 transition-colors uppercase tracking-widest text-sm"
+            >
+              Cómo llegar con Google Maps
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* RSVP Form con Corazón más transparente */}
+      <section className="py-24 px-6 max-w-2xl mx-auto">
+        <div className="bg-white p-10 md:p-16 rounded-[3rem] shadow-2xl border border-slate-100 text-center relative overflow-hidden">
+          {/* Corazón decorativo ajustado: más grande, posicionado y con opacidad reducida (opacity-10) */}
+          <div className="absolute -top-10 -right-10 p-8 text-pink-200 opacity-10 pointer-events-none transform rotate-12">
+            <Heart size={240} className="fill-current" />
+          </div>
+          
+          <div className="relative z-10">
+            <h2 className="text-4xl font-serif text-slate-600 mb-8">Confirmación</h2>
+            <p className="text-slate-500 mb-10 italic">
+              Por favor, confírmanos tu asistencia antes del 1 de septiembre de 2026.
+            </p>
+
+            {!submitted ? (
+              <form onSubmit={handleSubmit} className="space-y-6 text-left">
+                <div>
+                  <label className="block text-xs uppercase tracking-widest text-slate-400 mb-2 font-bold">Nombre Completo</label>
+                  <input 
+                    required
+                    type="text" 
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border-transparent focus:border-pink-300 focus:bg-white focus:ring-0 transition-all text-slate-600"
+                    placeholder="Escribe tu nombre..."
+                    value={formData.name}
+                    onChange={(e) => setFormData({...formData, name: e.target.value})}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs uppercase tracking-widest text-slate-400 mb-2 font-bold">¿Asistirás?</label>
+                  <div className="flex gap-4">
+                    <button 
+                      type="button"
+                      onClick={() => setFormData({...formData, attendance: 'si'})}
+                      className={`flex-1 py-3 rounded-xl border transition-all ${formData.attendance === 'si' ? 'bg-pink-400 border-pink-400 text-white' : 'border-slate-200 text-slate-400'}`}
+                    >
+                      ¡Claro que sí!
+                    </button>
+                    <button 
+                      type="button"
+                      onClick={() => setFormData({...formData, attendance: 'no'})}
+                      className={`flex-1 py-3 rounded-xl border transition-all ${formData.attendance === 'no' ? 'bg-slate-400 border-slate-400 text-white' : 'border-slate-200 text-slate-400'}`}
+                    >
+                      No podré ir
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs uppercase tracking-widest text-slate-400 mb-2 font-bold">
+                    <div className="flex items-center gap-2 italic">
+                      <Utensils size={14} /> Alergias o Preferencias
+                    </div>
+                  </label>
+                  <textarea 
+                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border-transparent focus:border-pink-300 focus:bg-white focus:ring-0 transition-all text-slate-600"
+                    rows="3"
+                    placeholder="Vegetariano, celíaco..."
+                    value={formData.allergies}
+                    onChange={(e) => setFormData({...formData, allergies: e.target.value})}
+                  ></textarea>
+                </div>
+
+                <button 
+                  type="submit"
+                  className="w-full py-4 bg-pink-400 text-white rounded-xl shadow-lg shadow-pink-100 hover:bg-pink-500 transition-all font-bold uppercase tracking-widest"
+                >
+                  Enviar Confirmación
+                </button>
+              </form>
+            ) : (
+              <div className="py-12 animate-fade-in">
+                <div className="w-20 h-20 bg-pink-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <Heart className="text-pink-400 fill-pink-400" />
+                </div>
+                <h3 className="text-2xl font-serif text-slate-600 mb-2">¡Gracias por confirmar!</h3>
+                <p className="text-slate-500 italic">Tenemos muchas ganas de celebrar con vosotros.</p>
+                <button 
+                  onClick={() => setSubmitted(false)}
+                  className="mt-8 text-pink-400 hover:text-pink-600 transition-colors underline uppercase text-xs tracking-widest"
+                >
+                  Editar respuesta
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-20 bg-white text-center px-6">
+        <p className="text-5xl font-serif text-pink-300 mb-6 italic leading-relaxed">A & C</p>
+        <p className="text-slate-400 text-sm tracking-[0.3em] uppercase">10.10.2026</p>
+      </footer>
+
+      <style dangerouslySetInnerHTML={{ __html: `
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@200;400;700&display=swap');
+        
+        body {
+          font-family: 'Montserrat', sans-serif;
+        }
+        
+        .font-serif {
+          font-family: 'Playfair Display', serif;
+        }
+
+        h1 {
+          font-family: 'Great Vibes', cursive;
+        }
+
+        @keyframes fade-in {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+          animation: fade-in 1.5s ease-out forwards;
+        }
+      `}} />
+    </div>
+  );
+};
+
+export default App;
